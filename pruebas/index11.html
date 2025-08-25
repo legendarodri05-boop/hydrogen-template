@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia del Pueblo</title>
+<style>
+    :root {
+        --color-principal: #20c997; /* verde agua */
+        --color-secundario: #ffffff;
+        --color-hover: #1aa37a; /* tono más oscuro al pasar */
+        --color-negro: #000000;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: url("fondo-pueblo.jpg") no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+        overflow-x: hidden;
+    }
+    header {
+        background: linear-gradient(135deg, var(--color-principal), var(--color-negro));
+        color: var(--color-secundario);
+        padding: 2rem;
+        text-align: center;
+    }
+    header h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+
+    /* Botón hamburguesa con fondo circular */
+    .menu-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: var(--color-principal);
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: background 0.3s ease;
+    }
+    .menu-btn:hover {
+        background: var(--color-hover);
+    }
+    .menu-btn span {
+        display: block;
+        height: 4px;
+        width: 24px;
+        background: var(--color-secundario);
+        border-radius: 3px;
+        margin: 3px 0;
+        transition: 0.3s;
+    }
+
+    /* Menú lateral */
+    nav {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        width: 250px;
+        height: 100%;
+        background: linear-gradient(180deg, var(--color-negro), var(--color-principal));
+        padding-top: 60px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        transition: left 0.4s ease;
+        z-index: 1000;
+    }
+    nav ul {
+        list-style: none;
+        padding: 0;
+    }
+    nav li {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    nav a {
+        color: var(--color-secundario);
+        padding: 1rem;
+        display: block;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        cursor: pointer;
+    }
+    nav a:hover {
+        background-color: var(--color-hover);
+    }
+
+    /* Submenú */
+    nav ul ul {
+        display: none;
+        background: #1a4d40;
+    }
+    nav li:hover > ul {
+        display: block;
+    }
+    nav ul ul a {
+        padding-left: 2rem;
+    }
+
+    /* Mostrar menú */
+    nav.open {
+        left: 0;
+    }
+    /* Animación del botón hamburguesa a "X" */
+    .menu-btn.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-btn.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Contenido */
+    section {
+        padding: 3rem 2rem;
+        max-width: 1100px;
+        margin: auto;
+        display: none;
+        background-color: rgba(255,255,255,0.85);
+        border-radius: 10px;
+    }
+    section.active {
+        display: block;
+    }
+    section h2 {
+        color: var(--color-principal);
+        margin-bottom: 1rem;
+        border-left: 5px solid var(--color-principal);
+        padding-left: 10px;
+    }
+    section p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    section img {
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 600px;
+        display: block;
+        margin: 1rem auto;
+    }
+    /* 🔹 Título especial centrado */
+    .titulo-centrado {
+        text-align: center;
+        font-size: 1.6rem;
+        color: var(--color-negro);
+        margin: 1rem 0;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        section { padding: 2rem 1rem; }
+        header h1 { font-size: 1.5rem; }
+        nav { width: 200px; }
+    }
+    @media (max-width: 480px) {
+        header { padding: 1.5rem; }
+        header h1 { font-size: 1.2rem; }
+        .menu-btn { width: 40px; height: 40px; }
+        .menu-btn span { width: 20px; }
+    }
+
+    .video-responsive { position: relative; width: 100%; padding-top: 56.25%; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 1rem; background: #000; }
+    .video-responsive iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; margin-top: 1rem; }
+    .video-grid video { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #000; }
+</style>
+</head>
+<body>
+
+<!-- Botón hamburguesa -->
+<div class="menu-btn" id="menu-btn">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Menú lateral -->
+<nav id="menu">
+    <ul>
+        <li><a data-section="historia">Historia</a></li>
+        <li><a data-section="lugares">Lugares Destacados</a></li>
+        <li><a data-section="iglesias">Iglesias</a></li>
+        <li><a data-section="asociaciones">Asociaciones</a></li>
+        <li>
+            <a data-section="galeria">Galería ▾</a>
+            <ul>
+                <li><a data-section="fotos-antiguas">Fotos Antiguas</a></li>
+                <li><a data-section="fotos-recientes">Fotos Recientes</a></li>
+            </ul>
+        </li>
+        <li><a data-section="videos">Videos</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Historia del Pueblo</h1>
+    <p>Descubre sus raíces, cultura y tradiciones</p>
+</header>
+
+<section id="historia" class="active">
+    <h2>Historia</h2>
+    <p>Reseña: Aquí puedes poner un texto descriptivo con la historia del pueblo...</p>
+    <p>Bibliografía: Lista de libros o documentos consultados.</p>
+    <img src="ruta-de-imagen-historia.jpg" alt="Imagen histórica del pueblo">
+
+    <!-- 🔻🔻🔻 TEXTO NUEVO AÑADIDO 🔻🔻🔻 -->
+    <div>
+        <h3 class="titulo-centrado">Motel de flash y ancho "Cancha 25 de mayo"</h3>
+        <img src="pruebas/cancha25.jpg" alt="Cancha 25 de mayo">
+        <p>
+            La creación de la cancha 25 de mayo inicio en el año 2013 que cuando se inició con la construcción de la cancha 25 de mayo 
+            también se estaba ejecutando con la creación de la cancha 23 de marzo al mismo tiempo las dos canchas se inició con el mismo 
+            monto similar contando con las graderías y la cancha , pero ya no alcanzo el presupuesto para el tinglado de la cancha 25 de mayo, 
+            solamente alcanzo el presupuesto del tinglado para la cancha 23 de marzo y de ahí se quedo así como lo conocemos actualmente,
+            que ese proyecto se ejecuto bajo la autoridad mayor del municipio la alcaldesa Dominga Fernández.
+        </p>
+        <p>
+            Una cancha polifuncional que cuenta con iluminación, graderías, agua dónde cualquier persona de la comunidad puede ir a practicar 
+            el deporte que más le agrada como el Futsal, Baloncesto, Voleibol entre otros.
+        </p>
+    </div>
+    <!-- 🔺🔺🔺 FIN TEXTO NUEVO 🔺🔺🔺 -->
+</section>
+
+<section id="lugares">
+    <h2>Lugares Destacados</h2>
+    <p>Reseña: Descripción de los lugares más representativos...</p>
+
+    <h3>Pesque y Pague</h3>
+    <p>El negocio <strong>Pesque y Pague</strong> inició sus actividades en el año 2008 gracias a la visión de su fundador, Don Osvaldo Saldaña...</p>
+    <img src="pruebas/monte.jpg" alt="Imagen representativa de Pesque y Pague">
+
+    <p>Bibliografía: Referencias de guías turísticas, archivos históricos, etc.</p>
+    <img src="pruebas/montaña.png" alt="Lugar destacado del pueblo">
+    <img src="pruebas/pescado.png" alt="Lugar destacado del pueblo">
+</section>
+
+<!-- Secciones restantes siguen igual -->
+<section id="iglesias">
+    <h2>Iglesias</h2>
+    <p>Reseña: Historia y arquitectura de las iglesias...</p>
+    <p>Bibliografía: Documentos e investigaciones sobre la religión y arquitectura local.</p>
+    <img src="ruta-de-imagen-iglesia.jpg" alt="Iglesia principal del pueblo">
+</section>
+
+<section id="asociaciones">
+    <h2>Asociaciones</h2>
+    <p>Reseña: Información sobre las asociaciones culturales, deportivas o comunitarias.</p>
+    <p>Bibliografía: Documentos oficiales y entrevistas.</p>
+    <img src="ruta-de-imagen-asociacion.jpg" alt="Reunión de asociación local">
+</section>
+
+<section id="galeria">
+    <h2>Galería</h2>
+</section>
+
+<section id="fotos-antiguas">
+    <h2>Fotos Antiguas</h2>
+    <img src="foto-antigua1.jpg" alt="Foto antigua 1">
+    <img src="foto-antigua2.jpg" alt="Foto antigua 2">
+</section>
+
+<section id="fotos-recientes">
+    <h2>Fotos Recientes</h2>
+    <img src="foto-reciente1.jpg" alt="Foto reciente 1">
+    <img src="foto-reciente2.jpg" alt="Foto reciente 2">
+</section>
+
+<section id="videos">
+    <h2>Videos</h2>
+    <p>Puedes incrustar videos de YouTube/Vimeo o mostrar videos locales (MP4/WebM)...</p>
+    <div class="video-responsive"><iframe src="pruebas/estrella.mp4"></iframe></div>
+    <div class="video-responsive"><iframe src="pruebas/luna.mp4"></iframe></div>
+    <div class="video-responsive"><iframe src="pruebas/arroz.mp4"></iframe></div>
+    <div class="video-grid" id="video-grid"></div>
+</section>
+
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    const links = document.querySelectorAll('#menu a');
+    const sections = document.querySelectorAll('section');
+
+    menuBtn.addEventListener('click', () => {
+        menu.classList.toggle('open');
+        menuBtn.classList.toggle('active');
+    });
+
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sectionId = link.getAttribute('data-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+            menu.classList.remove('open');
+            menuBtn.classList.remove('active');
+        });
+    });
+
+    const imagenes = ["imagenes/foto1.jpg","imagenes/foto2.jpg","imagenes/foto3.jpg","imagenes/foto4.jpg"];
+    const galeria = document.getElementById("galeria");
+    const contenedor = document.createElement("div");
+    contenedor.style.display = "grid";
+    contenedor.style.gridTemplateColumns = "repeat(auto-fill, minmax(250px, 1fr))";
+    contenedor.style.gap = "15px";
+    contenedor.style.marginTop = "1.5rem";
+    imagenes.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src; img.alt = "Imagen de galería";
+        img.style.width = "100%"; img.style.borderRadius = "10px"; img.style.boxShadow = "0 4px 8px rgba(0,0,0,0.3)";
+        contenedor.appendChild(img);
+    });
+    galeria.appendChild(contenedor);
+
+    const videosLocal = [
+        { src: "videos/video1.mp4", type: "video/mp4", poster: "videos/poster1.jpg" },
+        { src: "videos/video2.webm", type: "video/webm", poster: "videos/poster2.jpg" }
+    ];
+    const videoGrid = document.getElementById("video-grid");
+    if (videoGrid && Array.isArray(videosLocal)) {
+        videosLocal.forEach(v => {
+            const vEl = document.createElement("video");
+            vEl.setAttribute("controls", "controls"); vEl.setAttribute("preload", "metadata");
+            if (v.poster) vEl.setAttribute("poster", v.poster);
+            const source = document.createElement("source");
+            source.src = v.src; if (v.type) source.type = v.type;
+            vEl.appendChild(source);
+            vEl.innerHTML += "Tu navegador no soporta el elemento <code>video</code>.";
+            videoGrid.appendChild(vEl);
+        });
+    }
+</script>
+
+</body>
+</html>
